@@ -13,16 +13,16 @@ const promises = [
     desc: 'Local support in MP means you can call, message or meet us in person. We explain everything in simple language, including Hindi, and stay reachable after launch.',
   },
   {
-    title: 'You own everything we build',
-    desc: 'Domain, hosting and 100% full code stay in your name. There is no vendor lock-in, no monthly trap and no hidden charges.',
+    title: 'We build, maintain and support it for you',
+    desc: 'Your website stays in our hands for maintenance, security updates, backups and changes. If you ever decide to move out of our services, we make the code available to you after clearing any dues.',
   },
 ];
 
 const whyUs = [
-  'Written scope and fixed price before we begin',
-  'Two design revision rounds included in every package',
+  'Written scope and fixed monthly price before we begin',
+  'Two design revision rounds included before launch',
   'Progress updates on WhatsApp while we build',
-  'Support after launch for 1 to 6 months',
+  'Ongoing maintenance and changes for as long as you subscribe',
 ];
 
 export function About() {
@@ -49,7 +49,8 @@ export function About() {
               Contemporary Software Solutions is a digital studio based in
               Bhopal, serving businesses across Madhya Pradesh. We build fast,
               mobile-first websites for all categories of business on modern
-              code, deliver in 3-10 days and hand over 100% of the code to you.
+              code, deliver in 3-10 days and keep maintaining, updating and
+              supporting your website on a simple monthly plan.
             </p>
 
             <ul className="mt-8 space-y-5">

@@ -20,42 +20,41 @@ const packages: {
 }[] = [
   {
     name: 'Starter',
-    price: '₹9,999',
-    duration: 'one-time',
+    price: '₹2,000',
+    duration: 'per month',
     description:
-      'Perfect for small businesses and individuals who need an online presence fast.',
+      'For small businesses that need a clean website with light, occasional updates.',
     pages: 'Up to 5 pages',
-    delivery: '3 days',
-    support: '1 month free support',
+    delivery: '3-5 days',
+    support: 'Ongoing monthly support',
     features: [
-      'Mobile-first responsive design',
-      'Contact form integration',
-      'Google Maps location',
-      'WhatsApp integration',
-      'Basic SEO setup',
-      'SSL certificate setup',
-      'Domain guidance (.in or .com)',
+      'Custom mobile-first website',
+      'Contact form, Google Maps and WhatsApp',
+      'Basic SEO and SSL setup',
+      'Maintenance, security updates and backups',
+      'Up to 2 small changes per month',
+      'Call, WhatsApp and email support',
     ],
-    button: 'Choose Starter',
+    button: 'Start with Starter',
     tint: tintAt(0),
   },
   {
     name: 'Growth',
-    price: '₹19,999',
-    duration: 'one-time',
+    price: '₹4,999',
+    duration: 'per month',
     description:
-      'Ideal for growing businesses that want a professional, fully customised website.',
+      'Ideal for growing businesses that want a professional website with regular updates.',
     pages: 'Up to 10 pages',
-    delivery: '7 days',
-    support: '3 months free support',
+    delivery: '5-7 days',
+    support: 'Ongoing monthly support',
     features: [
       'Everything in Starter, plus:',
       'Custom design with no templates',
       'Photo gallery and portfolio',
       'Enquiry and booking forms',
-      'Social media integration',
-      'Blog section',
+      'Blog section and social media integration',
       'Advanced SEO setup',
+      'Up to 5 changes per month',
     ],
     button: 'Choose Growth',
     popular: true,
@@ -63,34 +62,34 @@ const packages: {
   },
   {
     name: 'Scale',
-    price: '₹39,999',
-    duration: 'one-time',
+    price: '₹9,999',
+    duration: 'per month',
     description:
-      'For established businesses that need more pages, a CMS and e-commerce capability.',
+      'For established businesses that need e-commerce, a CMS and more frequent changes.',
     pages: 'Up to 20 pages + CMS',
-    delivery: '10 days',
-    support: '6 months free support',
+    delivery: '7-10 days',
+    support: 'Priority monthly support',
     features: [
       'Everything in Growth, plus:',
       'Content management system (CMS)',
       'E-commerce store setup',
       'Payment gateway integration',
       'Customer login and dashboard',
-      'Priority support',
-      'Full source code handover',
+      'Up to 10 changes per month',
+      'Monthly performance and SEO check',
     ],
     button: 'Choose Scale',
     tint: tintAt(2),
   },
   {
     name: 'Custom',
-    price: 'On request',
-    duration: 'custom quote',
+    price: 'From ₹14,999',
+    duration: 'per month',
     description:
-      'Portals, booking systems, dashboards or anything else you need, fully custom coded.',
+      'Portals, booking systems, dashboards or anything custom, built and maintained by us every month.',
     pages: 'Unlimited',
     delivery: '2-4 weeks',
-    support: 'Custom support plan',
+    support: 'Dedicated monthly support',
     features: [
       'Fully custom functionality',
       'Next.js and Node.js stack',
@@ -98,7 +97,7 @@ const packages: {
       'User roles and permissions',
       'Admin dashboard',
       'Dedicated project manager',
-      'Lifetime code ownership',
+      'Ongoing development and updates',
     ],
     button: 'Get custom quote',
     tint: tintAt(0),
@@ -111,8 +110,8 @@ export function Pricing() {
       <div className="container-page">
         <SectionHeading
           eyebrow="Pricing"
-          title="Transparent pricing, no surprises"
-          subtitle="One-time payment with no monthly lock-in. Domain and hosting are billed separately at actual cost, and GST applies extra."
+          title="Simple monthly pricing, no one-time fee"
+          subtitle="One monthly fee covers your website, ongoing changes, maintenance and support for as long as you stay with us. Domain and hosting are billed separately at actual cost, and GST applies extra."
           tint="amber"
         />
 
@@ -179,27 +178,27 @@ export function Pricing() {
                     <dd className="text-right text-ink">{pkg.pages}</dd>
                   </div>
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-slate-600">Delivery</dt>
+                    <dt className="text-slate-600">Go live</dt>
                     <dd className="text-right text-ink">{pkg.delivery}</dd>
                   </div>
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-slate-600">Support</dt>
+                    <dt className="text-slate-600">Plan</dt>
                     <dd className="text-right text-ink">{pkg.support}</dd>
                   </div>
                 </dl>
 
                 <a
                   href={whatsappLink(
-                    `Hi, I am interested in the ${pkg.name} package (${pkg.price}) for my business. Please share the details.`
+                    `Hi, I am interested in the ${pkg.name} monthly plan (${pkg.price} per month) for my business. Please share the details.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    'btn mt-7 w-full',
+                    'btn mt-7 w-full text-[15px]',
                     isPopular ? 'btn-primary' : 'btn-secondary'
                   )}
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageCircle className="h-5 w-5 shrink-0" />
                   {pkg.button}
                 </a>
               </article>
@@ -209,21 +208,23 @@ export function Pricing() {
 
         <div className="surface surface-indigo mx-auto mt-10 max-w-4xl p-6 text-center md:p-7">
           <p className="text-sm font-bold leading-relaxed text-slate-800 md:text-base">
-            All prices are in Indian Rupees and exclusive of applicable GST.
-            Domain registration, hosting, premium images, fonts, plugins and
-            payment gateway charges are billed separately at actual cost.
-            Scope, timeline and final price are confirmed in writing before
-            work starts. Please read our{' '}
+            All prices are in Indian Rupees per month and exclusive of
+            applicable GST. There is no one-time development fee. Domain
+            registration, hosting, premium images, fonts, plugins and payment
+            gateway charges are billed separately at actual cost. Scope,
+            timeline and monthly price are confirmed in writing before work
+            starts. We maintain the code for you and make it available if you
+            decide to move out of our services. Please read our{' '}
             <Link href="/terms" className="link-inline">
               terms of service
             </Link>{' '}
             for full details.
           </p>
           <p className="mt-3 text-sm font-bold text-slate-700 md:text-base">
-            Need something not listed?{' '}
+            Not sure which plan fits?{' '}
             <a
               href={whatsappLink(
-                'Hi, I have a custom website requirement. Please share a quote.'
+                'Hi, I am not sure which monthly plan fits my business. Please suggest one.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -231,7 +232,8 @@ export function Pricing() {
             >
               WhatsApp us on {site.phoneDisplay}
             </a>{' '}
-            and we will prepare a custom quote.
+            and we will suggest a monthly plan based on how often you need
+            changes.
           </p>
         </div>
       </div>

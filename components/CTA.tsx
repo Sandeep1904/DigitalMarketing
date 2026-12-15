@@ -24,7 +24,7 @@ export function CTA() {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-balance text-base font-bold leading-relaxed text-blue-50 md:text-lg">
               Tell us a little about your business and we will reply with a
-              clear plan, timeline and price. No pressure and no hidden
+              clear plan, timeline and monthly price. No pressure and no hidden
               charges.
             </p>
 
@@ -101,7 +101,8 @@ export function CTA() {
             </div>
 
             <p className="mt-6 text-sm font-bold text-blue-100">
-              {site.tagline} · We usually reply the same working day.
+              Monthly plans from ₹2,000 · {site.tagline} · We usually reply the
+              same working day.
             </p>
           </div>
         </div>

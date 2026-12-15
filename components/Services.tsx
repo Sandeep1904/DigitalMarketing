@@ -55,8 +55,8 @@ const services: {
   {
     title: 'Maintenance and support',
     icon: Headset,
-    desc: 'We do not disappear after launch. Get regular updates, security patches, content changes and quick support under a clear plan.',
-    bestFor: 'Growing businesses · Peace of mind',
+    desc: 'Every monthly plan includes maintenance, security updates, backups and a set number of customisation requests. Share quick changes on WhatsApp and we handle them fast.',
+    bestFor: 'All monthly clients · Peace of mind',
     tint: tintAt(2),
   },
 ];

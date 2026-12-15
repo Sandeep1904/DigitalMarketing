@@ -4,7 +4,7 @@ export const site = {
   phoneDisplay: '+91 89825 59141',
   phoneHref: 'tel:+918982559141',
   whatsappNumber: '918982559141',
-  email: 'yalllappahugar11@gmail.com',
+  email: 'yallappahugar12@gmail.com',
   portfolio: {
     playnent: 'https://playnent.com',
     purplekicks: 'https://purplekicks.com',

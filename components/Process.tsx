@@ -46,9 +46,9 @@ const steps: {
   },
   {
     step: '05',
-    title: 'Handover and support',
+    title: 'Launch and ongoing support',
     icon: Rocket,
-    desc: 'Full source code is handed over to you. We stay available for updates, fixes and support as per your plan.',
+    desc: 'Your website stays with us for maintenance, security updates and changes. Share updates on WhatsApp and we handle them as part of your monthly plan. If you ever leave, we make the code available to you.',
     tint: tintAt(1),
   },
 ];

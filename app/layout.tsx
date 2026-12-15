@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Contemporary Software Solutions | Custom websites for all businesses',
   description:
-    'Digital studio based in Bhopal, serving in MP. We build fast, mobile-first custom websites for all categories of business. Live in 3-10 days with 100% full code handover, local support in MP and transparent pricing.',
+    'Digital studio based in Bhopal, serving in MP. We build fast, mobile-first custom websites for all categories of business. Live in 3-10 days with ongoing changes, maintenance and lifelong support on a simple monthly plan, local support in MP and transparent monthly pricing.',
   keywords: [
     'custom website development Bhopal',
     'website design studio Madhya Pradesh',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contemporary Software Solutions | Custom websites for all businesses',
     description:
-      'Fast, mobile-first custom websites for all categories of business. Live in 3-10 days with 100% full code. Based in Bhopal, serving in MP.',
+      'Fast, mobile-first custom websites for all categories of business. Live in 3-10 days with ongoing changes, maintenance and lifelong support on a simple monthly plan. Based in Bhopal, serving in MP.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'Contemporary Software Solutions',

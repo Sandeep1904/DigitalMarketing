@@ -41,8 +41,8 @@ export function Hero() {
             Build fast, mobile-first websites that bring you customers.
             <br className="hidden sm:block" /> Live in{' '}
             <span className="text-gradient-warm">3-10 days</span> with{' '}
-            <span className="text-gradient-cool">100% full code</span> that
-            belongs to you.
+            <span className="text-gradient-cool">lifelong support</span> and
+            ongoing changes on one simple monthly plan.
           </p>
         </div>
 

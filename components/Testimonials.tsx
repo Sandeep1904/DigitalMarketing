@@ -15,7 +15,7 @@ const testimonials: {
     role: 'Salon Owner',
     initials: 'S',
     tint: tintAt(0),
-    text: 'I had been putting off a website for my salon for two years because I thought it would be expensive and complicated. The team sat with me, understood how my bookings work, and put up a clean page where customers can see my services, prices and photos and message me directly on WhatsApp. Now people walk in saying they found us online. Payment was one-time and there were no surprise charges later.',
+    text: 'I had been putting off a website for my salon for two years because I thought it would be expensive and complicated. The team sat with me, understood how my bookings work, and put up a clean page where customers can see my services, prices and photos and message me directly on WhatsApp. Now people walk in saying they found us online. The monthly plan is affordable, and any small change I ask for gets done quickly.',
   },
   {
     name: 'Rakesh Sahu',

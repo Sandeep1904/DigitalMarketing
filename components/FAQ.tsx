@@ -9,19 +9,23 @@ import { cn } from '@/lib/utils';
 const faqs = [
   {
     q: 'How long does it take to get a website live?',
-    a: 'Our Starter package goes live in 3 days, Growth in 7 days and Scale in 10 days once we have your content and approvals. Larger custom projects usually take 2 to 4 weeks depending on the features you need.',
+    a: 'Most websites go live in 3 to 10 days once we have your content and approvals: Starter in 3 to 5 days, Growth in 5 to 7 days and Scale in 7 to 10 days. Larger custom projects usually take 2 to 4 weeks depending on the features you need.',
   },
   {
     q: 'Do you use templates like WordPress or Shopify?',
-    a: 'No. Every website is coded from scratch, so you are never limited by a template. You get 100% full code and there is no vendor lock-in.',
+    a: 'No. Every website is coded from scratch, so you are never limited by a template. We build, host and maintain it for you as part of your monthly plan.',
   },
   {
-    q: 'What is included in the price?',
-    a: 'The listed price covers design, development, mobile responsiveness, basic SEO, SSL setup, domain guidance and WhatsApp integration. Domain registration and annual hosting are billed separately at actual cost, usually around ₹3,000 to ₹5,000 per year, and GST applies extra.',
+    q: 'What is included in the monthly price?',
+    a: 'Your monthly plan covers design, development, mobile responsiveness, basic SEO, SSL setup, WhatsApp integration, maintenance, security updates, backups and the change requests included in your plan. Domain registration and annual hosting are billed separately at actual cost, usually around ₹3,000 to ₹5,000 per year, and GST applies extra.',
+  },
+  {
+    q: 'Do I have to pay a one-time development fee?',
+    a: 'No. We do not charge a one-time development fee. You pay a monthly plan that starts when we begin your project, and the same monthly amount continues for as long as you use our services.',
   },
   {
     q: 'What is a CMS?',
-    a: 'A CMS (content management system) is a simple admin panel that lets you edit text, photos, prices and blog posts yourself without touching code. It is included in the Scale package and can be added to other packages on request.',
+    a: 'A CMS (content management system) is a simple admin panel that lets you edit text, photos, prices and blog posts yourself without touching code. It is included in the Scale plan and can be added to other plans on request.',
   },
   {
     q: 'Do you work with businesses outside Bhopal?',
@@ -29,15 +33,23 @@ const faqs = [
   },
   {
     q: 'Will I be able to update the website myself?',
-    a: 'Yes. If your package includes a CMS, you can edit text, photos and prices yourself after a short handover session. If you prefer, our maintenance plan covers content updates for you.',
+    a: 'Yes. If your plan includes a CMS, you can edit text, photos and prices yourself after a short training session. If you prefer, just message us on WhatsApp and we will make the changes for you as part of your monthly plan.',
   },
   {
     q: 'How do payments work?',
-    a: 'We usually take 50% advance to book your project and the balance before launch. Every project starts with a written scope, timeline and price, and you get a proper invoice for each payment. Full details are in our terms of service.',
+    a: 'Our plans are monthly. The first monthly fee is payable in advance to start your project, and the same amount is billed every month from your start date. You get a proper invoice for each payment, and GST applies extra. Full details are in our terms of service.',
+  },
+  {
+    q: 'Who owns and maintains the code?',
+    a: 'We do. Your website is maintained, hosted and updated by us for as long as you are on a monthly plan, and we do not hand over the code at launch. If you decide to move out of our services, clear any outstanding invoices and we will make the code and content available to you.',
   },
   {
     q: 'Do you provide support after launch?',
-    a: 'Yes. Every package includes free support for 1 to 6 months depending on the plan. After that you can choose an affordable maintenance plan for updates, fixes and content changes.',
+    a: 'Yes. Maintenance, security updates, backups and the changes included in your plan are covered for as long as you subscribe. There is no fixed end date to support: your plan simply continues monthly until you choose to cancel with 30 days notice.',
+  },
+  {
+    q: 'What if I need more changes in a month?',
+    a: 'Just message us on WhatsApp. Small quick changes are usually done at no extra cost. If you need a large number of changes or new features, we will suggest moving to a higher plan or quote the extra work before starting.',
   },
 ];
 

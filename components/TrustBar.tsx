@@ -11,14 +11,14 @@ const stats: {
 }[] = [
   {
     value: '3-10 days',
-    label: 'To go live, guaranteed',
+    label: 'To go live, after we start',
     tint: 'indigo',
     valueClass: 'text-gradient-brand',
     icon: Clock,
   },
   {
-    value: '100% full code',
-    label: 'Handed over to you at launch',
+    value: 'Monthly support',
+    label: 'Plans from ₹2,000 per month',
     tint: 'amber',
     valueClass: 'text-gradient-sunset',
     icon: Code2,

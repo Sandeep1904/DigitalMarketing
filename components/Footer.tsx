@@ -111,7 +111,8 @@ export function Footer() {
               ))}
             </ul>
             <p className="mt-5 text-sm font-bold leading-relaxed text-slate-600">
-              Prices exclude GST. Domain and hosting are billed at actual cost.
+              Monthly plans from ₹2,000. GST applies extra. Domain and hosting
+              are billed separately at actual cost.
             </p>
           </div>
         </div>

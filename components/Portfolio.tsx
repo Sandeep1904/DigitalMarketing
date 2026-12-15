@@ -135,9 +135,9 @@ export function Portfolio() {
             );
           })}
 
-          <article className="surface surface-mint flex flex-col justify-between p-7 md:p-8">
+          <article className="surface surface-indigo flex flex-col justify-between p-7 md:p-8">
             <div>
-              <span className="chip bg-white/80 px-3 py-1 text-xs text-emerald-900">
+              <span className="chip bg-white/80 px-3 py-1 text-xs text-blue-800">
                 Your business next
               </span>
               <h3 className="mt-4 text-2xl font-extrabold leading-tight text-ink">
