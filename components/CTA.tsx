@@ -5,14 +5,14 @@ export function CTA() {
   return (
     <section id="contact" className="bg-white pb-20 pt-16 md:pb-24 md:pt-20">
       <div className="container-page">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-7 text-center text-white shadow-2xl shadow-blue-700/30 sm:p-10 md:p-14">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 p-7 text-center text-white shadow-2xl shadow-blue-700/25 sm:p-10 md:p-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-400/25 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-300/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl"
           />
 
           <div className="relative">

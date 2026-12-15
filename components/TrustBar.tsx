@@ -7,12 +7,14 @@ const stats: {
   label: string;
   tint: Tint;
   icon: typeof Clock;
+  featured?: boolean;
 }[] = [
   {
     value: '3-10 days',
     label: 'To go live, after we start',
     tint: 'indigo',
     icon: Clock,
+    featured: true,
   },
   {
     value: 'Monthly support',
@@ -42,15 +44,21 @@ export function TrustBar() {
           {stats.map((stat) => {
             const t = tintStyles[stat.tint];
             const Icon = stat.icon;
+            const featured = Boolean(stat.featured);
             return (
               <div
                 key={stat.value}
-                className={cn('surface p-6', t.card, t.border)}
+                className={cn(
+                  'surface p-6',
+                  featured
+                    ? 'border-blue-700/20 bg-blue-600 text-white shadow-blue-600/20'
+                    : cn(t.card, t.border)
+                )}
               >
                 <span
                   className={cn(
                     'mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl',
-                    t.icon
+                    featured ? 'bg-white text-blue-700' : t.icon
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -58,7 +66,7 @@ export function TrustBar() {
                 <div
                   className={cn(
                     'text-2xl font-extrabold leading-tight tracking-tight md:text-[26px]',
-                    t.value
+                    featured ? 'text-white' : t.value
                   )}
                 >
                   {stat.value}
@@ -66,7 +74,7 @@ export function TrustBar() {
                 <p
                   className={cn(
                     'mt-2 text-sm font-bold leading-relaxed md:text-base',
-                    t.body
+                    featured ? 'text-blue-50' : t.body
                   )}
                 >
                   {stat.label}

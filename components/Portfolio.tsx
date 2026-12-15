@@ -139,10 +139,7 @@ export function Portfolio() {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(
-                      'btn mt-6 w-full py-3 text-sm',
-                      project.tint === 'mint' ? 'btn-secondary' : 'btn-white'
-                    )}
+                    className="btn btn-secondary mt-6 w-full py-3 text-sm"
                   >
                     Visit live site <ExternalLink className="h-4 w-4" />
                   </a>

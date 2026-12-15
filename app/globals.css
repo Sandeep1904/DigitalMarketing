@@ -86,7 +86,7 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-600/30 hover:from-blue-700 hover:to-indigo-700;
+    @apply bg-blue-600 text-white shadow-blue-600/30 hover:bg-blue-700;
   }
 
   .btn-secondary {
@@ -118,15 +118,7 @@
   }
 
   .surface-indigo {
-    @apply border-blue-700/40 bg-gradient-to-br from-blue-600 to-indigo-700;
-  }
-
-  .surface-amber {
-    @apply border-amber-200 bg-cream;
-  }
-
-  .surface-mint {
-    @apply border-emerald-200 bg-mint;
+    @apply border-blue-700/30 bg-gradient-to-br from-blue-600 to-blue-700;
   }
 
   .link-inline {
@@ -143,20 +135,8 @@
     text-wrap: balance;
   }
 
-  .text-gradient-brand {
-    @apply bg-gradient-to-r from-blue-700 via-indigo-600 to-violet-600 bg-clip-text text-transparent;
-  }
-
-  .text-gradient-sunset {
-    @apply bg-gradient-to-r from-orange-600 via-rose-500 to-pink-600 bg-clip-text text-transparent;
-  }
-
-  .text-gradient-warm {
-    @apply bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent;
-  }
-
-  .text-gradient-cool {
-    @apply bg-gradient-to-r from-emerald-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent;
+  .text-gradient-sky {
+    @apply bg-gradient-to-r from-white via-blue-50 to-sky-200 bg-clip-text text-transparent;
   }
 }
 

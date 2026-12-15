@@ -17,31 +17,31 @@ export function Hero() {
       />
 
       <div className="container-page text-center">
-        <span className="chip border border-indigo-200 bg-indigo-50 text-indigo-800">
+        <span className="chip bg-blue-600 text-white shadow-sm shadow-blue-600/20">
           <MapPin className="h-4 w-4" />
           Digital studio · {site.tagline}
         </span>
 
         <h1 className="mx-auto mt-6 max-w-5xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl">
           Custom websites for{' '}
-          <span className="text-gradient-brand">all categories</span> of business
+          <span className="text-blue-600">all categories</span> of business
         </h1>
 
-        <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-6 py-8 text-white shadow-2xl shadow-blue-700/30 md:px-12 md:py-12">
+        <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 px-6 py-8 text-white shadow-2xl shadow-blue-700/25 md:px-12 md:py-12">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/25 blur-2xl"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-300/20 blur-2xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-amber-300/20 blur-2xl"
+            className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-blue-400/20 blur-2xl"
           />
 
           <p className="relative text-balance text-xl font-extrabold leading-snug md:text-2xl lg:text-[32px] lg:leading-[1.3]">
             Build fast, mobile-first websites that bring you customers.
             <br className="hidden sm:block" /> Live in{' '}
-            <span className="text-gradient-warm">3-10 days</span> with{' '}
-            <span className="text-gradient-cool">lifelong support</span> and
+            <span className="text-gradient-sky">3-10 days</span> with{' '}
+            <span className="text-gradient-sky">lifelong support</span> and
             ongoing changes on one simple monthly plan.
           </p>
         </div>
@@ -66,7 +66,7 @@ export function Hero() {
               key={point}
               className="flex items-center gap-2 text-sm font-bold text-slate-700 md:text-base"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white">
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
               </span>
               {point}

@@ -79,7 +79,7 @@ export function About() {
               amber.border
             )}
           >
-            <span className={cn('chip', amber.chip)}>
+            <span className="chip border border-blue-200 bg-blue-50 text-blue-700">
               Why businesses choose us
             </span>
             <h3
@@ -94,14 +94,9 @@ export function About() {
               {whyUs.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white/10 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-white ring-1 ring-inset ring-white/15"
+                  className="flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-ink ring-1 ring-inset ring-slate-200"
                 >
-                  <span
-                    className={cn(
-                      'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
-                      amber.icon
-                    )}
-                  >
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                   </span>
                   {item}
@@ -115,7 +110,7 @@ export function About() {
               )}
             >
               Have a question before starting? Read our{' '}
-              <Link href="#faq" className="link-light">
+              <Link href="#faq" className="link-inline">
                 frequently asked questions
               </Link>{' '}
               or message us on WhatsApp for a straight answer.

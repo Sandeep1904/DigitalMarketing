@@ -3,8 +3,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
-import { tintAt, tintStyles } from '@/lib/theme';
-import { cn } from '@/lib/utils';
 
 const faqs = [
   {
@@ -57,47 +55,38 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section-pad bg-slate-50/70">
+    <section id="faq" className="section-pad bg-white">
       <div className="container-page">
         <SectionHeading
           eyebrow="FAQ"
           title="Frequently asked questions"
           subtitle="Everything local business owners ask us before starting a project."
-          tint="indigo"
         />
 
-        <div className="mx-auto max-w-3xl space-y-4">
+        <div className="mx-auto max-w-3xl space-y-3">
           {faqs.map((faq, i) => {
             const isOpen = openIndex === i;
-            const t = tintStyles[tintAt(i)];
             return (
               <div
                 key={faq.q}
-                className={cn('surface overflow-hidden', t.card, t.border)}
+                className="surface overflow-hidden border-slate-200 bg-white"
               >
                 <h3>
                   <button
                     type="button"
-                    className={cn(
-                      'flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-extrabold transition-colors md:px-6 md:text-lg',
-                      t.title,
-                      t.rowHover
-                    )}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-extrabold text-ink transition-colors hover:bg-slate-50 md:px-6 md:text-lg"
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     id={`faq-button-${i}`}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                   >
                     <span>{faq.q}</span>
-                    <span
-                      className={cn(
-                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200',
-                        t.badge,
-                        isOpen && 'rotate-180'
-                      )}
-                    >
-                      <ChevronDown className="h-4 w-4" strokeWidth={3} />
-                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      strokeWidth={2.5}
+                    />
                   </button>
                 </h3>
                 {isOpen && (
@@ -105,9 +94,9 @@ export function FAQ() {
                     id={`faq-panel-${i}`}
                     role="region"
                     aria-labelledby={`faq-button-${i}`}
-                    className="px-5 pb-6 md:px-6"
+                    className="px-5 pb-5 md:px-6"
                   >
-                    <p className="rounded-xl bg-white px-4 py-4 text-[15px] font-bold leading-relaxed text-black ring-1 ring-slate-900/5 md:text-base">
+                    <p className="border-t border-slate-100 pt-4 text-[15px] font-bold leading-relaxed text-black md:text-base">
                       {faq.a}
                     </p>
                   </div>

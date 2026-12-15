@@ -90,7 +90,7 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={`${prefix}${link.href}`}
-                className="rounded-xl px-4 py-3 text-base font-bold text-slate-800 transition-colors hover:bg-indigo-50 hover:text-indigo-700"
+                className="rounded-xl px-4 py-3 text-base font-bold text-slate-800 transition-colors hover:bg-blue-50 hover:text-blue-700"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}

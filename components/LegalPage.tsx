@@ -41,7 +41,7 @@ export function LegalPage({
             </Link>
 
             <div className="mt-6">
-              <span className="chip border border-indigo-200 bg-indigo-50 text-indigo-800">
+              <span className="chip bg-blue-600 text-white shadow-sm shadow-blue-600/20">
                 {eyebrow}
               </span>
               <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl">

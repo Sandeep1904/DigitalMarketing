@@ -61,7 +61,7 @@ export function Testimonials() {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-4 w-4 fill-amber-400 text-amber-400"
+                        className="h-4 w-4 fill-blue-600 text-blue-600"
                       />
                     ))}
                   </div>
@@ -84,10 +84,7 @@ export function Testimonials() {
                   )}
                 >
                   <span
-                    className={cn(
-                      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold',
-                      t.icon
-                    )}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base font-extrabold text-white"
                     aria-hidden="true"
                   >
                     {item.initials}

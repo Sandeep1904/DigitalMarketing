@@ -81,27 +81,6 @@ const packages: {
     button: 'Choose Scale',
     tint: tintAt(2),
   },
-  {
-    name: 'Custom',
-    price: 'From ₹14,999',
-    duration: 'per month',
-    description:
-      'Portals, booking systems, dashboards or anything custom, built and maintained by us every month.',
-    pages: 'Unlimited',
-    delivery: '2-4 weeks',
-    support: 'Dedicated monthly support',
-    features: [
-      'Fully custom functionality',
-      'Next.js and Node.js stack',
-      'API integrations',
-      'User roles and permissions',
-      'Admin dashboard',
-      'Dedicated project manager',
-      'Ongoing development and updates',
-    ],
-    button: 'Get custom quote',
-    tint: tintAt(0),
-  },
 ];
 
 export function Pricing() {
@@ -115,7 +94,7 @@ export function Pricing() {
           tint="amber"
         />
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-3">
           {packages.map((pkg) => {
             const t = tintStyles[pkg.tint];
             const isPopular = Boolean(pkg.popular);
@@ -127,11 +106,11 @@ export function Pricing() {
                   t.card,
                   t.border,
                   isPopular &&
-                    'border-blue-500 ring-4 ring-blue-500/20 shadow-xl shadow-blue-600/10'
+                    'border-blue-600 ring-4 ring-blue-600/10 shadow-xl shadow-blue-600/10'
                 )}
               >
                 {isPopular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-1 text-xs font-extrabold text-white shadow-md">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-blue-600 px-4 py-1 text-xs font-extrabold text-white shadow-md">
                     Most popular
                   </span>
                 )}
@@ -220,7 +199,7 @@ export function Pricing() {
                   rel="noopener noreferrer"
                   className={cn(
                     'btn mt-7 w-full text-[15px]',
-                    pkg.tint === 'mint' ? 'btn-secondary' : 'btn-white'
+                    isPopular ? 'btn-primary' : 'btn-secondary'
                   )}
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" />
