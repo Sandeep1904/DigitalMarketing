@@ -1,33 +1,81 @@
-import { Check, Users, Award, Shield } from 'lucide-react';
+import { Clock, Code2, Layers, MapPin } from 'lucide-react';
+import { Tint, tintStyles } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
-const stats = [
-  { value: '3–10 days', label: 'Guaranteed website delivery', icon: Check },
-  { value: '0', label: 'Hidden charges ever', icon: Shield },
-  { value: 'Bhopal + Indore', label: 'Local support, face-to-face', icon: Users },
-  { value: 'Anything', label: 'Custom-built, no template limits', icon: Award },
+const stats: {
+  value: string;
+  label: string;
+  tint: Tint;
+  valueClass: string;
+  icon: typeof Clock;
+}[] = [
+  {
+    value: '3-10 days',
+    label: 'To go live, guaranteed',
+    tint: 'indigo',
+    valueClass: 'text-gradient-brand',
+    icon: Clock,
+  },
+  {
+    value: '100% full code',
+    label: 'Handed over to you at launch',
+    tint: 'amber',
+    valueClass: 'text-gradient-sunset',
+    icon: Code2,
+  },
+  {
+    value: 'All business categories',
+    label: 'Custom-built, never templated',
+    tint: 'mint',
+    valueClass: 'text-ink',
+    icon: Layers,
+  },
+  {
+    value: 'Local support in MP',
+    label: 'Based in Bhopal, serving in MP',
+    tint: 'indigo',
+    valueClass: 'text-ink',
+    icon: MapPin,
+  },
 ];
 
 export function TrustBar() {
   return (
-    <div className="border-y border-border/50 bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <section aria-label="Studio highlights" className="bg-white pb-4 pt-2 md:pb-8">
+      <div className="container-page">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => {
+            const t = tintStyles[stat.tint];
             const Icon = stat.icon;
             return (
-              <div key={stat.value} className="flex flex-col items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div
+                key={stat.value}
+                className={cn('surface p-6', t.card, t.border)}
+              >
+                <span
+                  className={cn(
+                    'mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl shadow-sm',
+                    t.icon
+                  )}
+                >
                   <Icon className="h-5 w-5" />
+                </span>
+                <div
+                  className={cn(
+                    'text-2xl font-extrabold leading-tight tracking-tight md:text-[26px]',
+                    stat.valueClass
+                  )}
+                >
+                  {stat.value}
                 </div>
-                <div className="text-xl font-display font-bold">{stat.value}</div>
-                <div className="text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-2 text-sm font-bold leading-relaxed text-slate-700 md:text-base">
                   {stat.label}
-                </div>
+                </p>
               </div>
             );
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

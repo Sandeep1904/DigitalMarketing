@@ -1,82 +1,116 @@
-import { Layers, ShoppingCart, Code2, Search, Smartphone, Headset } from 'lucide-react';
+import {
+  Layers,
+  ShoppingCart,
+  Code2,
+  Search,
+  Smartphone,
+  Headset,
+} from 'lucide-react';
+import { SectionHeading } from '@/components/SectionHeading';
+import { Tint, tintAt, tintStyles } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
-const services = [
+const services: {
+  title: string;
+  icon: typeof Layers;
+  desc: string;
+  bestFor: string;
+  tint: Tint;
+}[] = [
   {
-    title: 'Business Website',
+    title: 'Business website',
     icon: Layers,
-    desc:
-      'Professional 5–10 page website for clinics, salons, consultants, and local shops. Mobile-responsive with contact forms, Google Maps, and WhatsApp integration.',
-    bestFor: 'Clinics · Salons · Consultants · Local shops',
+    desc: 'A custom website for any category of business, from clinics and salons to shops, coaches and consultants. Mobile-first pages with contact forms, Google Maps and WhatsApp built in.',
+    bestFor: 'Clinics · Salons · Shops · Consultants',
+    tint: tintAt(0),
   },
   {
-    title: 'E-Commerce Store',
+    title: 'E-commerce store',
     icon: ShoppingCart,
-    desc:
-      'Sell online with a complete store — product catalogue, payment gateway, order management, and shipping setup. Perfect for retailers and D2C brands.',
-    bestFor: 'Retailers · Boutiques · D2C brands · Namkeen sellers',
+    desc: 'Sell online with a complete store: product catalogue, payment gateway, order management and shipping setup. Great for retailers, boutiques and home businesses.',
+    bestFor: 'Retailers · Boutiques · D2C brands',
+    tint: tintAt(1),
   },
   {
-    title: 'Custom Web Application',
+    title: 'Custom web application',
     icon: Code2,
-    desc:
-      'Booking portals, CRM dashboards, property listing systems, or any custom workflow you need. Built on Next.js — not limited by any template platform.',
-    bestFor: 'Real estate · Coaching · Manufacturers · Portals',
+    desc: 'Booking portals, dashboards, listing systems or any workflow your business needs. Built custom with Next.js, with no template limits.',
+    bestFor: 'Real estate · Coaching · Manufacturers',
+    tint: tintAt(2),
   },
   {
-    title: 'Local SEO & Google Maps',
+    title: 'Local SEO and Google Maps',
     icon: Search,
-    desc:
-      'Get found when customers search "best clinic in Bhopal" or "salon near me". We optimise your site for local search so you get phone calls and walk-ins.',
-    bestFor: 'Local businesses · Service providers · Shops',
+    desc: 'Get found when customers search for your service nearby. We optimise your website and Google listing so more people call you and walk in.',
+    bestFor: 'Local businesses · Service providers',
+    tint: tintAt(0),
   },
   {
-    title: 'Mobile-First Design',
+    title: 'Mobile-first design',
     icon: Smartphone,
-    desc:
-      '80% of Bhopal customers search on mobile. Every website we build is fully responsive, fast-loading, and works great on 4G connections.',
+    desc: 'Most of your customers search on their phones. Every website we build is fast, responsive and works smoothly even on slower mobile networks.',
     bestFor: 'All businesses · Mobile customers',
+    tint: tintAt(1),
   },
   {
-    title: 'Maintenance & Support',
+    title: 'Maintenance and support',
     icon: Headset,
-    desc:
-      'We do not vanish after launch. Get regular updates, security patches, content changes, and quick support — with a defined SLA.',
+    desc: 'We do not disappear after launch. Get regular updates, security patches, content changes and quick support under a clear plan.',
     bestFor: 'Growing businesses · Peace of mind',
+    tint: tintAt(2),
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="pt-20 pb-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-            Everything your business needs online
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            From a simple digital visiting card to a full booking portal — we build it all
-            custom, with no template restrictions.
-          </p>
-        </div>
+    <section id="services" className="section-pad bg-white">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Services"
+          title="Everything your business needs online"
+          subtitle="From a clean digital visiting card to a full booking portal, we build it all custom for every category of business, with no template restrictions."
+          tint="indigo"
+        />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="rounded-xl border border-border bg-card p-8 hover:border-primary/50 transition-all group"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-6">
-                <service.icon className="h-5 w-5" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                {service.desc}
-              </p>
-              <div className="flex items-center gap-1 text-xs font-medium text-primary">
-                <span>Best for:</span> <span>{service.bestFor}</span>
-              </div>
-            </div>
-          ))}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => {
+            const t = tintStyles[service.tint];
+            const Icon = service.icon;
+            return (
+              <article
+                key={service.title}
+                className={cn(
+                  'surface flex flex-col p-7 transition-transform duration-200 hover:-translate-y-1 md:p-8',
+                  t.card,
+                  t.border
+                )}
+              >
+                <span
+                  className={cn(
+                    'mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl shadow-sm',
+                    t.icon
+                  )}
+                >
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="text-xl font-extrabold text-ink">
+                  {service.title}
+                </h3>
+                <p className="mt-3 flex-1 text-[15px] font-bold leading-relaxed text-slate-700">
+                  {service.desc}
+                </p>
+                <p
+                  className={cn(
+                    'mt-6 rounded-xl px-4 py-2.5 text-sm font-extrabold leading-snug',
+                    t.chip
+                  )}
+                >
+                  <span className={t.accent}>Best for: </span>
+                  {service.bestFor}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -5,25 +5,25 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222 47% 11%;
 
     --primary: 221.2 83.2% 53.3%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary-foreground: 222 47% 11%;
 
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 215 25% 35%;
 
     --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent-foreground: 222 47% 11%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
@@ -32,47 +32,105 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 221.2 83.2% 53.3%;
 
-    --radius: 0.625rem;
+    --radius: 0.75rem;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+    font-weight: 700;
     font-feature-settings: "rlig" 1, "calt" 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  strong,
+  b {
+    font-weight: 800;
+  }
+
+  ::selection {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+
+  /* Buttons: every button carries a highlighted background */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-extrabold leading-tight shadow-md transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300/70;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-600/30 hover:from-blue-700 hover:to-indigo-700;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-700 text-white shadow-slate-700/30 hover:bg-slate-800;
+  }
+
+  .btn-whatsapp {
+    @apply bg-green-700 text-white shadow-green-700/30 hover:bg-green-800;
+  }
+
+  .btn-white {
+    @apply bg-white text-blue-700 shadow-black/20 hover:bg-blue-50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-extrabold;
+  }
+
+  .section-title {
+    @apply text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-4xl lg:text-[44px];
+  }
+
+  .section-sub {
+    @apply text-base font-bold leading-relaxed text-slate-600 md:text-lg;
+  }
+
+  .surface {
+    @apply rounded-2xl border;
+  }
+
+  .surface-indigo {
+    @apply border-indigo-200 bg-indigo-50;
+  }
+
+  .surface-amber {
+    @apply border-amber-200 bg-cream;
+  }
+
+  .surface-mint {
+    @apply border-emerald-200 bg-mint;
+  }
+
+  .link-inline {
+    @apply font-extrabold text-blue-700 underline decoration-blue-400 decoration-2 underline-offset-4 transition-colors hover:text-blue-900;
   }
 }
 
@@ -80,23 +138,38 @@
   .text-balance {
     text-wrap: balance;
   }
-}
 
-html {
-  scroll-behavior: smooth;
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-blue-700 via-indigo-600 to-violet-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-sunset {
+    @apply bg-gradient-to-r from-orange-600 via-rose-500 to-pink-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-warm {
+    @apply bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-cool {
+    @apply bg-gradient-to-r from-emerald-300 via-cyan-200 to-sky-300 bg-clip-text text-transparent;
+  }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }

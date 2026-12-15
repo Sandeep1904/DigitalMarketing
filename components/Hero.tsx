@@ -1,84 +1,78 @@
 import Link from 'next/link';
-import { ArrowRight, Play, Phone, Send, Check, Clock } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight, Check, MessageCircle, MapPin } from 'lucide-react';
+import { site, whatsappLink, defaultWhatsAppMessage } from '@/lib/site';
 
-const WHATSAPP_NUMBER = '+91 XXXXXXXXXX';
-const PHONE_NUMBER = '+91 XXXXXXXXXX';
+const quickPoints = [
+  'No templates',
+  'No hidden charges',
+  'Local support in MP',
+];
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative pt-20 pb-24 lg:pt-32 lg:pb-32 overflow-hidden"
-    >
-      <div className="absolute inset-0 -z-10 bg-muted/30" />
-      <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-semibold mb-6 uppercase tracking-wider">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
-          </span>
-          Based in Bhopal · Serving MP
-        </div>
+    <section id="home" className="relative overflow-hidden bg-white pb-14 pt-28 md:pb-20 md:pt-36">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(99,102,241,0.14),transparent_70%)]"
+      />
 
-        <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-balance">
-          Custom Websites for{' '}
-          <br />
-          <span className="text-primary">Bhopal &amp; Indore Businesses</span>
+      <div className="container-page text-center">
+        <span className="chip border border-indigo-200 bg-indigo-50 text-indigo-800">
+          <MapPin className="h-4 w-4" />
+          Digital studio · {site.tagline}
+        </span>
+
+        <h1 className="mx-auto mt-6 max-w-5xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+          Custom websites for{' '}
+          <span className="text-gradient-brand">all categories</span> of business
         </h1>
 
-        <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-          We build fast, mobile-first websites that actually bring you customers —
-          delivered in days, priced transparently, and 100% customised to your
-          business. No templates. No hidden charges.
-        </p>
+        <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-6 py-8 text-white shadow-2xl shadow-blue-700/30 md:px-12 md:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/25 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-amber-300/20 blur-2xl"
+          />
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="#pricing"
-            className="flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-6 text-primary-foreground font-medium shadow-lg shadow-primary/25 hover:shadow-primary/35 transition-all"
-          >
-            See Pricing <ArrowRight className="h-4 w-4" />
+          <p className="relative text-balance text-xl font-extrabold leading-snug md:text-2xl lg:text-[32px] lg:leading-[1.3]">
+            Build fast, mobile-first websites that bring you customers.
+            <br className="hidden sm:block" /> Live in{' '}
+            <span className="text-gradient-warm">3-10 days</span> with{' '}
+            <span className="text-gradient-cool">100% full code</span> that
+            belongs to you.
+          </p>
+        </div>
+
+        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Link href="#pricing" className="btn btn-primary w-full sm:w-auto">
+            See pricing <ArrowRight className="h-5 w-5" />
           </Link>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '').replace(/\s/g, '')}`}
+            href={whatsappLink(defaultWhatsAppMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-border bg-background px-6 font-medium transition-colors hover:bg-secondary"
+            className="btn btn-whatsapp w-full sm:w-auto"
           >
-            <Send className="h-4 w-4" /> WhatsApp Query
+            <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
           </a>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4" />
-            <span>Live in 3–10 days, guaranteed</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4" />
-            <span>{PHONE_NUMBER}</span>
-          </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-border/50 pt-8">
-          <div className="text-left">
-            <div className="text-2xl font-bold text-primary">3–10 days</div>
-            <div className="text-sm text-muted-foreground">Guaranteed delivery</div>
-          </div>
-          <div className="text-left">
-            <div className="text-2xl font-bold text-primary">₹ Transparent</div>
-            <div className="text-sm text-muted-foreground">No hidden charges</div>
-          </div>
-          <div className="text-left">
-            <div className="text-2xl font-bold text-primary">100%</div>
-            <div className="text-sm text-muted-foreground">Custom, not templated</div>
-          </div>
-          <div className="text-left">
-            <div className="text-2xl font-bold text-primary">Full Code</div>
-            <div className="text-sm text-muted-foreground">Handed over to you</div>
-          </div>
-        </div>
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+          {quickPoints.map((point) => (
+            <li
+              key={point}
+              className="flex items-center gap-2 text-sm font-bold text-slate-700 md:text-base"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <Check className="h-3.5 w-3.5" strokeWidth={3} />
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

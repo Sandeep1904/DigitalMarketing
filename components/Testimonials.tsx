@@ -1,76 +1,99 @@
-import { Quote, Star, MapPin } from 'lucide-react';
+import { Quote, Star } from 'lucide-react';
+import { SectionHeading } from '@/components/SectionHeading';
+import { Tint, tintAt, tintStyles } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
-const testimonials = [
+const testimonials: {
+  name: string;
+  role: string;
+  initials: string;
+  text: string;
+  tint: Tint;
+}[] = [
   {
-    name: 'Rajesh Verma',
-    business: 'Madhya Pradesh Tours, Bhopal',
-    location: 'Bhopal, MP',
-    rating: 5,
-    text:
-      'The team understood our vision perfectly. Our new website loads in 1.3 seconds and has reduced bounce rate by 40%. Online bookings are up significantly.',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    name: 'Sushil',
+    role: 'Salon Owner',
+    initials: 'S',
+    tint: tintAt(0),
+    text: 'I had been putting off a website for my salon for two years because I thought it would be expensive and complicated. The team sat with me, understood how my bookings work, and put up a clean page where customers can see my services, prices and photos and message me directly on WhatsApp. Now people walk in saying they found us online. Payment was one-time and there were no surprise charges later.',
   },
   {
-    name: 'Pooja Sharma',
-    business: 'Gulmohar Consumer Goods, Bhopal',
-    location: 'MP Nagar, Bhopal',
-    rating: 5,
-    text:
-      'Got our e-commerce site live in under a week. Transparent pricing, no hidden charges, and they handed over full source code. Highly recommended.',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    name: 'Rakesh Sahu',
+    role: 'FMCG Distributor',
+    initials: 'RS',
+    tint: tintAt(1),
+    text: 'Earlier, shopkeepers would call me for rates and schemes and I would have to repeat the same thing all day. Now I share one link where they can see my full product range and send their order on WhatsApp. The website was ready in about a week, and they explained everything in Hindi so my staff could also update the item list. Very practical people to work with.',
   },
   {
-    name: 'Dr. Suresh Patel',
-    business: 'Patel Dental Clinic, Indore',
-    location: 'Vijay Nagar, Indore',
-    rating: 5,
-    text:
-      'Patients now book appointments online directly. The site works perfectly on mobile, and we get calls from Google searches every week.',
-    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80',
+    name: 'Akhilesh Sharma',
+    role: 'Fitness Trainer',
+    initials: 'AS',
+    tint: tintAt(2),
+    text: 'My clients kept asking for batch timings and fees on WhatsApp, and I was losing time replying to each one. The team made a simple, fast site with my batches, timings, fees and a direct call button. It works smoothly even on slow mobile networks, which matters because most of my clients use phones. They also helped me set up my Google listing. I recommend them to every trainer I know.',
   },
 ];
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="pt-20 pb-24 bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-            What our clients say
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Real feedback from businesses in Bhopal and Indore.
-          </p>
-        </div>
+    <section id="testimonials" className="section-pad bg-white">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Testimonials"
+          title="What our clients say"
+          subtitle="Real feedback from business owners we work with in and around Bhopal."
+          tint="amber"
+        />
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((t) => (
-            <div key={t.name} className="rounded-xl border border-border bg-card p-8">
-              <div className="flex items-center gap-2 mb-4">
-                {Array.from({ length: t.rating }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
-                ))}
-              </div>
-              <Quote className="h-5 w-5 text-primary mb-4" />
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6 italic">
-                "{t.text}"
-              </p>
-              <div className="flex items-center gap-3">
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="h-10 w-10 rounded-full object-cover"
-                  loading="lazy"
-                />
-                <div>
-                  <p className="text-sm font-semibold">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t.business} · {t.location}
-                  </p>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {testimonials.map((item) => {
+            const t = tintStyles[item.tint];
+            return (
+              <figure
+                key={item.name}
+                className={cn(
+                  'surface flex flex-col p-7 md:p-8',
+                  t.card,
+                  t.border
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1" aria-label="Rated 5 out of 5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-4 w-4 fill-amber-500 text-amber-500"
+                      />
+                    ))}
+                  </div>
+                  <Quote className={cn('h-7 w-7', t.accent)} />
                 </div>
-              </div>
-            </div>
-          ))}
+
+                <blockquote className="mt-4 flex-1 text-[15px] font-bold leading-relaxed text-slate-800">
+                  &ldquo;{item.text}&rdquo;
+                </blockquote>
+
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
+                  <span
+                    className={cn(
+                      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold shadow-sm',
+                      t.icon
+                    )}
+                    aria-hidden="true"
+                  >
+                    {item.initials}
+                  </span>
+                  <div>
+                    <p className="text-base font-extrabold text-ink">
+                      {item.name}
+                    </p>
+                    <p className={cn('text-sm font-bold', t.accent)}>
+                      {item.role}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

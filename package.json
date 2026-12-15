@@ -1,8 +1,8 @@
 {
-  "name": "bhopal-web-studio",
+  "name": "contemporary-software-solutions",
   "version": "1.0.0",
   "private": true,
-  "description": "Custom website studio for Bhopal & Indore businesses",
+  "description": "Digital studio in Bhopal building fast, mobile-first custom websites for all categories of business",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

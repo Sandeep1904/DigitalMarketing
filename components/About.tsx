@@ -1,78 +1,119 @@
-import { MapPin, Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { CheckCircle2 } from 'lucide-react';
+import { tintStyles } from '@/lib/theme';
+import { cn } from '@/lib/utils';
+
+const promises = [
+  {
+    title: 'Built for every category of business',
+    desc: 'Clinics, salons, shops, distributors, trainers, caterers, consultants and growing companies all get a website designed around how their customers actually buy.',
+  },
+  {
+    title: 'Based in Bhopal, serving in MP',
+    desc: 'Local support in MP means you can call, message or meet us in person. We explain everything in simple language, including Hindi, and stay reachable after launch.',
+  },
+  {
+    title: 'You own everything we build',
+    desc: 'Domain, hosting and 100% full code stay in your name. There is no vendor lock-in, no monthly trap and no hidden charges.',
+  },
+];
+
+const whyUs = [
+  'Written scope and fixed price before we begin',
+  'Two design revision rounds included in every package',
+  'Progress updates on WhatsApp while we build',
+  'Support after launch for 1 to 6 months',
+];
 
 export function About() {
+  const indigo = tintStyles.indigo;
+  const amber = tintStyles.amber;
+
   return (
-    <section id="about" className="pt-20 pb-24">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section id="about" className="section-pad bg-white">
+      <div className="container-page">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-              A website studio built for Bhopal
+            <span className="chip border border-indigo-200 bg-indigo-50 text-indigo-800">
+              About us
+            </span>
+            <h2 className="section-title mt-4">
+              A digital studio built for Bhopal
             </h2>
-            <p className="mt-6 text-muted-foreground text-lg leading-relaxed">
-              Most website companies in Bhopal and Indore sell you templates dressed up as
-              "custom websites." They hide pricing, take weeks to deliver, and lock you into
-              monthly fees.
+            <p className="mt-5 text-base font-bold leading-relaxed text-slate-700 md:text-lg">
+              Most website companies sell templates dressed up as custom work.
+              They hide pricing, take weeks to deliver and lock you into
+              monthly fees. We wanted to do the opposite.
             </p>
-            <p className="mt-6 text-muted-foreground text-lg leading-relaxed">
-              We are different. We are a local team that builds fully custom websites on
-              Next.js — anything you need, no template limits, delivered in days with
-              transparent pricing you can see right here on our site.
+            <p className="mt-4 text-base font-bold leading-relaxed text-slate-700 md:text-lg">
+              Contemporary Software Solutions is a digital studio based in
+              Bhopal, serving businesses across Madhya Pradesh. We build fast,
+              mobile-first websites for all categories of business on modern
+              code, deliver in 3-10 days and hand over 100% of the code to you.
             </p>
-            <ul className="mt-8 space-y-4">
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
-                <span>
-                  Based in Bhopal — face-to-face consultations available across MP Nagar and
-                  surrounding areas.
-                </span>
-              </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
-                <span>
-                  Serving Indore too — Vijay Nagar, Super Corridor, and beyond.
-                </span>
-              </li>
-              <li className="flex items-center gap-3 text-muted-foreground">
-                <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
-                <span>
-                  No vendor lock-in — you own the code, domain, and hosting.
-                </span>
-              </li>
+
+            <ul className="mt-8 space-y-5">
+              {promises.map((item) => (
+                <li key={item.title} className="flex items-start gap-3.5">
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+                      indigo.icon
+                    )}
+                  >
+                    <CheckCircle2 className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-base font-extrabold text-ink md:text-lg">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-[15px] font-bold leading-relaxed text-slate-700">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-border bg-secondary p-8 md:p-12">
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <MapPin className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                <div>
-                  <p className="font-semibold">Office</p>
-                  <p className="text-sm text-muted-foreground">MP Nagar Zone-2, Bhopal, MP 462011</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Phone className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                <div>
-                  <p className="font-semibold">Call us</p>
-                  <p className="text-sm text-muted-foreground">+91 XXXXXXXXXX</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Mail className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                <div>
-                  <p className="font-semibold">Email</p>
-                  <p className="text-sm text-muted-foreground">hello@yourfirm.in</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Clock className="h-5 w-5 shrink-0 text-primary mt-0.5" />
-                <div>
-                  <p className="font-semibold">Business Hours</p>
-                  <p className="text-sm text-muted-foreground">Mon–Sat, 10:00 AM – 7:00 PM</p>
-                </div>
-              </div>
-            </div>
+          <div
+            className={cn(
+              'surface p-7 md:p-10',
+              amber.card,
+              amber.border
+            )}
+          >
+            <span className="chip bg-white/80 text-amber-900">
+              Why businesses choose us
+            </span>
+            <h3 className="mt-4 text-2xl font-extrabold leading-tight text-ink md:text-3xl">
+              Clear process. Honest pricing. Real support.
+            </h3>
+            <ul className="mt-7 space-y-4">
+              {whyUs.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl bg-white/80 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-ink"
+                >
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+                      amber.icon
+                    )}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 text-sm font-bold leading-relaxed text-slate-800">
+              Have a question before starting? Read our{' '}
+              <Link href="#faq" className="link-inline">
+                frequently asked questions
+              </Link>{' '}
+              or message us on WhatsApp for a straight answer.
+            </p>
           </div>
         </div>
       </div>

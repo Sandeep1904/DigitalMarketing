@@ -1,26 +1,33 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'Bhopal Web Studio | Custom Website Design & Development in Bhopal',
+  title: 'Contemporary Software Solutions | Custom websites for all businesses',
   description:
-    'Custom websites for Bhopal & Indore businesses. Transparent pricing, fast delivery (3-10 days), fully customised — no templates. WhatsApp us for a free quote.',
+    'Digital studio based in Bhopal, serving in MP. We build fast, mobile-first custom websites for all categories of business. Live in 3-10 days with 100% full code handover, local support in MP and transparent pricing.',
   keywords: [
-    'website design company in Bhopal',
-    'website developer Indore',
-    'custom website development Madhya Pradesh',
-    'business website Bhopal price',
-    'ecommerce website Indore',
+    'custom website development Bhopal',
+    'website design studio Madhya Pradesh',
+    'mobile first website for small business',
+    'ecommerce website Bhopal',
+    'digital studio Bhopal',
+    'Contemporary Software Solutions',
   ],
   openGraph: {
-    title: 'Bhopal Web Studio | Custom Website Design & Development in Bhopal',
+    title: 'Contemporary Software Solutions | Custom websites for all businesses',
     description:
-      'Custom websites for Bhopal & Indore businesses. Transparent pricing, fast delivery, fully customised — no templates.',
+      'Fast, mobile-first custom websites for all categories of business. Live in 3-10 days with 100% full code. Based in Bhopal, serving in MP.',
     type: 'website',
     locale: 'en_IN',
+    siteName: 'Contemporary Software Solutions',
   },
 };
 
@@ -31,7 +38,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${jakarta.variable} font-sans font-bold antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }

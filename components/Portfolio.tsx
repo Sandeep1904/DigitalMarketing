@@ -1,107 +1,175 @@
-import { ExternalLink, Monitor, Layers } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
+import { SectionHeading } from '@/components/SectionHeading';
+import { Tint, tintAt, tintStyles } from '@/lib/theme';
+import { site, whatsappLink } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
-const projects = [
+const projects: {
+  title: string;
+  category: string;
+  desc: string;
+  image: string;
+  url: string;
+  tags: string[];
+  tint: Tint;
+}[] = [
   {
-    title: 'Heritage Hotel — Bhopal',
-    category: 'Hospitality',
-    desc: '170% increase in online bookings within 3 months. Room booking, gallery, and tariff pages.',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80',
-    tags: ['Booking', 'Gallery', 'SEO'],
+    title: 'Playnent',
+    category: 'SaaS platform',
+    desc: 'Sports academy management software for India. Batches, coaches, facilities, fees and player progress across every sport in one place.',
+    image: '/portfolio/playnent.jpg',
+    url: site.portfolio.playnent,
+    tags: ['Product design', 'Web app', 'Multi-sport'],
+    tint: tintAt(0),
   },
   {
-    title: 'Multi-Speciality Clinic — Indore',
-    category: 'Healthcare',
-    desc: 'Doctor profiles, online appointment booking, patient testimonials, and location map.',
-    image: 'https://images.unsplash.com/photo-1551089888-cd937b28e699?auto=format&fit=crop&w=600&q=80',
-    tags: ['Appointments', 'Mobile-first', 'Local SEO'],
+    title: 'PurpleKicks',
+    category: 'Personal brand',
+    desc: 'Personal website for Sandeep Hugar, AI solutions and deployment strategist. Clear services, method, experience and a direct contact flow.',
+    image: '/portfolio/purplekicks.jpg',
+    url: site.portfolio.purplekicks,
+    tags: ['Portfolio', 'Consulting', 'Responsive'],
+    tint: tintAt(1),
   },
   {
-    title: 'Textile E-Commerce — Indore',
-    category: 'Retail',
-    desc: 'Maheshwari & Chanderi sarees store with payment gateway, product catalogue, and national shipping.',
-    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
-    tags: ['E-commerce', 'Payments', 'Shipping'],
+    title: 'Manas Catering',
+    category: 'Food and events',
+    desc: 'Catering website for weddings, corporate events and parties in Bhopal. Services, menu, gallery, FAQs and quick quote requests on WhatsApp.',
+    image: '/portfolio/manas-catering.jpg',
+    url: site.portfolio.manas,
+    tags: ['Local business', 'Menu and gallery', 'WhatsApp enquiries'],
+    tint: tintAt(2),
   },
   {
-    title: 'CAT Coaching Institute — Bhopal',
-    category: 'Education',
-    desc: 'Course listings, fee structure, enrolment forms, and student login portal.',
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
-    tags: ['Enrolment', 'Student Portal', 'CMS'],
-  },
-  {
-    title: 'Real Estate Portal — Super Corridor, Indore',
-    category: 'Real Estate',
-    desc: 'Property listings, virtual tours, booking scheduler, and agent contact system.',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80',
-    tags: ['Listings', 'Virtual Tour', 'CRM'],
-  },
-  {
-    title: 'Family Restaurant — MP Nagar, Bhopal',
-    category: 'Food & Beverage',
-    desc: 'Online menu, table reservations, event promotions, and WhatsApp ordering.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80',
-    tags: ['Reservations', 'Menu', 'WhatsApp'],
+    title: 'Accounting Solutions',
+    category: 'Tax and accounting',
+    desc: 'ITR, GST, TDS and bookkeeping services by Yallappa Hugar in Bhopal. Service details, indicative fees, process and an enquiry form in one clear layout.',
+    image: '/portfolio/accounting-solutions.jpg',
+    url: site.portfolio.accounting,
+    tags: ['Services', 'Fee guide', 'Enquiry form'],
+    tint: tintAt(0),
   },
 ];
 
 export function Portfolio() {
   return (
-    <section id="portfolio" className="pt-20 pb-24">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-              Work we have done
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Local businesses in Bhopal and Indore that trust us with their online presence.
-            </p>
-          </div>
-        </div>
+    <section id="portfolio" className="section-pad bg-slate-50/70">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Our work"
+          title="Websites and products we have built"
+          subtitle="Live projects you can open and explore right now. Every one is custom-coded, mobile-first and built for a real business need."
+          tint="indigo"
+        />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <div
-              key={project.title}
-              className="group rounded-xl border border-border overflow-hidden hover:border-primary/50 transition-all"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <div className="flex items-center gap-2 bg-white/90 px-3 py-1.5 rounded-lg backdrop-blur">
-                    <ExternalLink className="h-4 w-4 text-primary" />
-                    <span className="text-xs font-medium text-primary">View case study</span>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="flex items-center gap-1 mb-2">
-                  <Monitor className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => {
+            const t = tintStyles[project.tint];
+            return (
+              <article
+                key={project.title}
+                className={cn(
+                  'surface flex flex-col overflow-hidden',
+                  t.card,
+                  t.border
+                )}
+              >
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block aspect-[3/2] overflow-hidden border-b border-ink/10 bg-slate-100"
+                  aria-label={`Open ${project.title} live website`}
+                >
+                  <img
+                    src={project.image}
+                    alt={`Homepage preview of ${project.title}`}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </a>
+
+                <div className="flex flex-1 flex-col p-6 md:p-7">
+                  <span
+                    className={cn(
+                      'chip w-fit px-3 py-1 text-xs',
+                      t.chip
+                    )}
+                  >
                     {project.category}
                   </span>
+                  <h3 className="mt-3 text-xl font-extrabold text-ink md:text-2xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-[15px] font-bold leading-relaxed text-slate-700">
+                    {project.desc}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={cn(
+                          'rounded-lg px-2.5 py-1 text-xs font-extrabold',
+                          t.chip
+                        )}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary mt-6 w-full py-3 text-sm"
+                  >
+                    Visit live site <ExternalLink className="h-4 w-4" />
+                  </a>
                 </div>
-                <h3 className="text-lg font-semibold mb-1">{project.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{project.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded text-xs border border-border/50 text-muted-foreground bg-background"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </article>
+            );
+          })}
+
+          <article className="surface surface-mint flex flex-col justify-between p-7 md:p-8">
+            <div>
+              <span className="chip bg-white/80 px-3 py-1 text-xs text-emerald-900">
+                Your business next
+              </span>
+              <h3 className="mt-4 text-2xl font-extrabold leading-tight text-ink">
+                Your business could be the next one here
+              </h3>
+              <p className="mt-3 text-[15px] font-bold leading-relaxed text-slate-700">
+                We have built for caterers, accounting firms, consultants and
+                software products. Tell us about your business and we will plan
+                a website that fits your customers and your budget.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm font-bold text-slate-800">
+                <li>Custom design for your category of business</li>
+                <li>Mobile-first pages that load fast</li>
+                <li>Direct WhatsApp and call buttons for enquiries</li>
+              </ul>
             </div>
-          ))}
+            <div className="mt-7 grid gap-3">
+              <Link href="#contact" className="btn btn-primary w-full py-3 text-sm">
+                Get online
+              </Link>
+              <a
+                href={whatsappLink(
+                  'Hi, I saw your work and want to discuss a website for my business.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary w-full py-3 text-sm"
+              >
+                Talk to us on WhatsApp
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
