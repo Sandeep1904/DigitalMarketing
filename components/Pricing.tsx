@@ -141,23 +141,41 @@ export function Pricing() {
                 </h3>
 
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-3xl font-extrabold tracking-tight text-ink">
+                  <span
+                    className={cn(
+                      'text-3xl font-extrabold tracking-tight',
+                      t.title
+                    )}
+                  >
                     {pkg.price}
                   </span>
-                  <span className="text-sm font-bold text-slate-600">
+                  <span className={cn('text-sm font-bold', t.muted)}>
                     {pkg.duration}
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm font-bold leading-relaxed text-slate-700">
+                <p
+                  className={cn(
+                    'mt-3 text-sm font-bold leading-relaxed',
+                    t.body
+                  )}
+                >
                   {pkg.description}
                 </p>
 
-                <ul className="mt-6 flex-1 space-y-3 border-t border-ink/10 pt-6">
+                <ul
+                  className={cn(
+                    'mt-6 flex-1 space-y-3 border-t pt-6',
+                    t.divider
+                  )}
+                >
                   {pkg.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2.5 text-sm font-bold leading-relaxed text-slate-800"
+                      className={cn(
+                        'flex items-start gap-2.5 text-sm font-bold leading-relaxed',
+                        t.body
+                      )}
                     >
                       <span
                         className={cn(
@@ -172,18 +190,25 @@ export function Pricing() {
                   ))}
                 </ul>
 
-                <dl className="mt-6 space-y-2 border-t border-ink/10 pt-5 text-sm font-bold">
+                <dl
+                  className={cn(
+                    'mt-6 space-y-2 border-t pt-5 text-sm font-bold',
+                    t.divider
+                  )}
+                >
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-slate-600">Pages</dt>
-                    <dd className="text-right text-ink">{pkg.pages}</dd>
+                    <dt className={t.muted}>Pages</dt>
+                    <dd className={cn('text-right', t.title)}>{pkg.pages}</dd>
                   </div>
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-slate-600">Go live</dt>
-                    <dd className="text-right text-ink">{pkg.delivery}</dd>
+                    <dt className={t.muted}>Go live</dt>
+                    <dd className={cn('text-right', t.title)}>
+                      {pkg.delivery}
+                    </dd>
                   </div>
                   <div className="flex items-start justify-between gap-3">
-                    <dt className="text-slate-600">Plan</dt>
-                    <dd className="text-right text-ink">{pkg.support}</dd>
+                    <dt className={t.muted}>Plan</dt>
+                    <dd className={cn('text-right', t.title)}>{pkg.support}</dd>
                   </div>
                 </dl>
 
@@ -195,7 +220,7 @@ export function Pricing() {
                   rel="noopener noreferrer"
                   className={cn(
                     'btn mt-7 w-full text-[15px]',
-                    isPopular ? 'btn-primary' : 'btn-secondary'
+                    pkg.tint === 'mint' ? 'btn-secondary' : 'btn-white'
                   )}
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" />
@@ -207,7 +232,7 @@ export function Pricing() {
         </div>
 
         <div className="surface surface-indigo mx-auto mt-10 max-w-4xl p-6 text-center md:p-7">
-          <p className="text-sm font-bold leading-relaxed text-slate-800 md:text-base">
+          <p className="text-sm font-bold leading-relaxed text-blue-50 md:text-base">
             All prices are in Indian Rupees per month and exclusive of
             applicable GST. There is no one-time development fee. Domain
             registration, hosting, premium images, fonts, plugins and payment
@@ -215,12 +240,12 @@ export function Pricing() {
             timeline and monthly price are confirmed in writing before work
             starts. We maintain the code for you and make it available if you
             decide to move out of our services. Please read our{' '}
-            <Link href="/terms" className="link-inline">
+            <Link href="/terms" className="link-light">
               terms of service
             </Link>{' '}
             for full details.
           </p>
-          <p className="mt-3 text-sm font-bold text-slate-700 md:text-base">
+          <p className="mt-3 text-sm font-bold text-blue-100 md:text-base">
             Not sure which plan fits?{' '}
             <a
               href={whatsappLink(
@@ -228,7 +253,7 @@ export function Pricing() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-inline"
+              className="link-light"
             >
               WhatsApp us on {site.phoneDisplay}
             </a>{' '}

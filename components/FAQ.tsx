@@ -78,7 +78,11 @@ export function FAQ() {
                 <h3>
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-extrabold text-ink transition-colors hover:bg-white/40 md:px-6 md:text-lg"
+                    className={cn(
+                      'flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-extrabold transition-colors md:px-6 md:text-lg',
+                      t.title,
+                      t.rowHover
+                    )}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     id={`faq-button-${i}`}
@@ -103,7 +107,7 @@ export function FAQ() {
                     aria-labelledby={`faq-button-${i}`}
                     className="px-5 pb-6 md:px-6"
                   >
-                    <p className="rounded-xl bg-white/75 px-4 py-4 text-[15px] font-bold leading-relaxed text-black md:text-base">
+                    <p className="rounded-xl bg-white px-4 py-4 text-[15px] font-bold leading-relaxed text-black ring-1 ring-slate-900/5 md:text-base">
                       {faq.a}
                     </p>
                   </div>

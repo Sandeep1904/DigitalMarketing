@@ -79,7 +79,10 @@ export function Portfolio() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-[3/2] overflow-hidden border-b border-ink/10 bg-slate-100"
+                  className={cn(
+                    'group relative block aspect-[3/2] overflow-hidden border-b bg-slate-100',
+                    t.divider
+                  )}
                   aria-label={`Open ${project.title} live website`}
                 >
                   <img
@@ -101,10 +104,20 @@ export function Portfolio() {
                   >
                     {project.category}
                   </span>
-                  <h3 className="mt-3 text-xl font-extrabold text-ink md:text-2xl">
+                  <h3
+                    className={cn(
+                      'mt-3 text-xl font-extrabold md:text-2xl',
+                      t.title
+                    )}
+                  >
                     {project.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-[15px] font-bold leading-relaxed text-slate-700">
+                  <p
+                    className={cn(
+                      'mt-2 flex-1 text-[15px] font-bold leading-relaxed',
+                      t.body
+                    )}
+                  >
                     {project.desc}
                   </p>
 
@@ -126,7 +139,10 @@ export function Portfolio() {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary mt-6 w-full py-3 text-sm"
+                    className={cn(
+                      'btn mt-6 w-full py-3 text-sm',
+                      project.tint === 'mint' ? 'btn-secondary' : 'btn-white'
+                    )}
                   >
                     Visit live site <ExternalLink className="h-4 w-4" />
                   </a>
@@ -137,25 +153,25 @@ export function Portfolio() {
 
           <article className="surface surface-indigo flex flex-col justify-between p-7 md:p-8">
             <div>
-              <span className="chip bg-white/80 px-3 py-1 text-xs text-blue-800">
+              <span className="chip bg-white/15 px-3 py-1 text-xs text-white ring-1 ring-inset ring-white/25">
                 Your business next
               </span>
-              <h3 className="mt-4 text-2xl font-extrabold leading-tight text-ink">
+              <h3 className="mt-4 text-2xl font-extrabold leading-tight text-white">
                 Your business could be the next one here
               </h3>
-              <p className="mt-3 text-[15px] font-bold leading-relaxed text-slate-700">
+              <p className="mt-3 text-[15px] font-bold leading-relaxed text-blue-50">
                 We have built for caterers, accounting firms, consultants and
                 software products. Tell us about your business and we will plan
                 a website that fits your customers and your budget.
               </p>
-              <ul className="mt-5 space-y-2 text-sm font-bold text-slate-800">
+              <ul className="mt-5 space-y-2 text-sm font-bold text-blue-50">
                 <li>Custom design for your category of business</li>
                 <li>Mobile-first pages that load fast</li>
                 <li>Direct WhatsApp and call buttons for enquiries</li>
               </ul>
             </div>
             <div className="mt-7 grid gap-3">
-              <Link href="#contact" className="btn btn-primary w-full py-3 text-sm">
+              <Link href="#contact" className="btn btn-white w-full py-3 text-sm">
                 Get online
               </Link>
               <a

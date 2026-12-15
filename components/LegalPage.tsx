@@ -63,13 +63,21 @@ export function LegalPage({
                     key={section.heading}
                     className={cn('surface p-6 md:p-8', t.card, t.border)}
                   >
-                    <h2 className="text-xl font-extrabold leading-snug text-ink md:text-2xl">
+                    <h2
+                      className={cn(
+                        'text-xl font-extrabold leading-snug md:text-2xl',
+                        t.title
+                      )}
+                    >
                       {section.heading}
                     </h2>
                     {section.paragraphs?.map((paragraph) => (
                       <p
                         key={paragraph.slice(0, 40)}
-                        className="mt-3 text-[15px] font-bold leading-relaxed text-slate-900 md:text-base"
+                        className={cn(
+                          'mt-3 text-[15px] font-bold leading-relaxed md:text-base',
+                          t.body
+                        )}
                       >
                         {paragraph}
                       </p>
@@ -79,7 +87,10 @@ export function LegalPage({
                         {section.bullets.map((bullet) => (
                           <li
                             key={bullet.slice(0, 40)}
-                            className="flex items-start gap-3 text-[15px] font-bold leading-relaxed text-slate-900 md:text-base"
+                            className={cn(
+                              'flex items-start gap-3 text-[15px] font-bold leading-relaxed md:text-base',
+                              t.body
+                            )}
                           >
                             <span
                               className={cn(
@@ -98,10 +109,10 @@ export function LegalPage({
             </div>
 
             <div className="surface surface-indigo mt-10 p-6 md:p-8">
-              <h2 className="text-xl font-extrabold text-ink md:text-2xl">
+              <h2 className="text-xl font-extrabold text-white md:text-2xl">
                 Questions or requests?
               </h2>
-              <p className="mt-2 text-[15px] font-bold leading-relaxed text-slate-800 md:text-base">
+              <p className="mt-2 text-[15px] font-bold leading-relaxed text-blue-50 md:text-base">
                 For any question about this document or your personal data,
                 contact {site.name} using the details below. We aim to respond
                 within 30 days.
@@ -123,12 +134,12 @@ export function LegalPage({
                 </a>
                 <a
                   href={`mailto:${site.email}`}
-                  className="btn btn-primary px-5 py-3 text-sm"
+                  className="btn btn-white px-5 py-3 text-sm"
                 >
                   <Mail className="h-4 w-4" /> Email us
                 </a>
               </div>
-              <p className="mt-4 break-all text-sm font-bold text-slate-700">
+              <p className="mt-4 break-all text-sm font-bold text-blue-100">
                 Email: {site.email}
               </p>
             </div>

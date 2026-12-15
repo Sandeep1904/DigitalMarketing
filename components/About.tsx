@@ -26,7 +26,6 @@ const whyUs = [
 ];
 
 export function About() {
-  const indigo = tintStyles.indigo;
   const amber = tintStyles.amber;
 
   return (
@@ -34,7 +33,7 @@ export function About() {
       <div className="container-page">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <span className="chip border border-indigo-200 bg-indigo-50 text-indigo-800">
+            <span className="chip bg-blue-600 text-white shadow-sm shadow-blue-600/25">
               About us
             </span>
             <h2 className="section-title mt-4">
@@ -42,8 +41,9 @@ export function About() {
             </h2>
             <p className="mt-5 text-base font-bold leading-relaxed text-slate-700 md:text-lg">
               Most website companies sell templates dressed up as custom work.
-              They hide pricing, take weeks to deliver and lock you into
-              monthly fees. We wanted to do the opposite.
+              They hide pricing, take weeks to deliver and disappear after
+              launch. We wanted to do the opposite: clear monthly plans, a
+              custom-built website and a team that stays with you.
             </p>
             <p className="mt-4 text-base font-bold leading-relaxed text-slate-700 md:text-lg">
               Contemporary Software Solutions is a digital studio based in
@@ -56,12 +56,7 @@ export function About() {
             <ul className="mt-8 space-y-5">
               {promises.map((item) => (
                 <li key={item.title} className="flex items-start gap-3.5">
-                  <span
-                    className={cn(
-                      'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
-                      indigo.icon
-                    )}
-                  >
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
                     <CheckCircle2 className="h-5 w-5" />
                   </span>
                   <div>
@@ -84,17 +79,22 @@ export function About() {
               amber.border
             )}
           >
-            <span className="chip bg-white/80 text-amber-900">
+            <span className={cn('chip', amber.chip)}>
               Why businesses choose us
             </span>
-            <h3 className="mt-4 text-2xl font-extrabold leading-tight text-ink md:text-3xl">
+            <h3
+              className={cn(
+                'mt-4 text-2xl font-extrabold leading-tight md:text-3xl',
+                amber.title
+              )}
+            >
               Clear process. Honest pricing. Real support.
             </h3>
             <ul className="mt-7 space-y-4">
               {whyUs.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 rounded-xl bg-white/80 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-ink"
+                  className="flex items-start gap-3 rounded-xl bg-white/10 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-white ring-1 ring-inset ring-white/15"
                 >
                   <span
                     className={cn(
@@ -108,9 +108,14 @@ export function About() {
                 </li>
               ))}
             </ul>
-            <p className="mt-7 text-sm font-bold leading-relaxed text-slate-800">
+            <p
+              className={cn(
+                'mt-7 text-sm font-bold leading-relaxed',
+                amber.body
+              )}
+            >
               Have a question before starting? Read our{' '}
-              <Link href="#faq" className="link-inline">
+              <Link href="#faq" className="link-light">
                 frequently asked questions
               </Link>{' '}
               or message us on WhatsApp for a straight answer.

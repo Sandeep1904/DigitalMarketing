@@ -87,13 +87,18 @@ export function Team() {
                 </div>
 
                 <div className="flex flex-1 flex-col">
-                  <h3 className="text-2xl font-extrabold text-ink">
+                  <h3 className={cn('text-2xl font-extrabold', t.title)}>
                     {member.name}
                   </h3>
                   <p className={cn('mt-1 text-sm font-extrabold', t.accent)}>
                     {member.role}
                   </p>
-                  <p className="mt-4 text-[15px] font-bold leading-relaxed text-slate-800">
+                  <p
+                    className={cn(
+                      'mt-4 text-[15px] font-bold leading-relaxed',
+                      t.body
+                    )}
+                  >
                     {member.bio}
                   </p>
 

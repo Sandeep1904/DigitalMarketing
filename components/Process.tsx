@@ -80,7 +80,7 @@ export function Process() {
                 <div className="flex items-center justify-between">
                   <span
                     className={cn(
-                      'flex h-11 w-11 items-center justify-center rounded-xl text-base font-extrabold shadow-sm',
+                      'flex h-11 w-11 items-center justify-center rounded-xl text-base font-extrabold',
                       t.icon
                     )}
                   >
@@ -88,10 +88,20 @@ export function Process() {
                   </span>
                   <Icon className={cn('h-7 w-7', t.accent)} />
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold leading-snug text-ink">
+                <h3
+                  className={cn(
+                    'mt-5 text-lg font-extrabold leading-snug',
+                    t.title
+                  )}
+                >
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm font-bold leading-relaxed text-slate-700">
+                <p
+                  className={cn(
+                    'mt-2 text-sm font-bold leading-relaxed',
+                    t.body
+                  )}
+                >
                   {step.desc}
                 </p>
               </li>

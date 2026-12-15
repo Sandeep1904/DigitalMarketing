@@ -98,13 +98,13 @@ export function Navbar() {
             ))}
           </div>
 
-          <div className="mt-3 space-y-2 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+          <div className="mt-3 space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <a
               href={site.phoneHref}
               className="flex items-center gap-3 text-sm font-bold text-ink"
               onClick={() => setIsOpen(false)}
             >
-              <Phone className="h-4 w-4 text-indigo-700" />
+              <Phone className="h-4 w-4 text-blue-600" />
               {site.phoneDisplay}
             </a>
             <a
@@ -112,7 +112,7 @@ export function Navbar() {
               className="flex items-center gap-3 break-all text-sm font-bold text-ink"
               onClick={() => setIsOpen(false)}
             >
-              <Mail className="h-4 w-4 shrink-0 text-indigo-700" />
+              <Mail className="h-4 w-4 shrink-0 text-blue-600" />
               {site.email}
             </a>
           </div>

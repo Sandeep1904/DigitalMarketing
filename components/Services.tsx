@@ -87,16 +87,21 @@ export function Services() {
               >
                 <span
                   className={cn(
-                    'mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl shadow-sm',
+                    'mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl',
                     t.icon
                   )}
                 >
                   <Icon className="h-6 w-6" />
                 </span>
-                <h3 className="text-xl font-extrabold text-ink">
+                <h3 className={cn('text-xl font-extrabold', t.title)}>
                   {service.title}
                 </h3>
-                <p className="mt-3 flex-1 text-[15px] font-bold leading-relaxed text-slate-700">
+                <p
+                  className={cn(
+                    'mt-3 flex-1 text-[15px] font-bold leading-relaxed',
+                    t.body
+                  )}
+                >
                   {service.desc}
                 </p>
                 <p

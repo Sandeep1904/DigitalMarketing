@@ -61,21 +61,31 @@ export function Testimonials() {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-4 w-4 fill-amber-500 text-amber-500"
+                        className="h-4 w-4 fill-amber-400 text-amber-400"
                       />
                     ))}
                   </div>
                   <Quote className={cn('h-7 w-7', t.accent)} />
                 </div>
 
-                <blockquote className="mt-4 flex-1 text-[15px] font-bold leading-relaxed text-slate-800">
+                <blockquote
+                  className={cn(
+                    'mt-4 flex-1 text-[15px] font-bold leading-relaxed',
+                    t.body
+                  )}
+                >
                   &ldquo;{item.text}&rdquo;
                 </blockquote>
 
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
+                <figcaption
+                  className={cn(
+                    'mt-6 flex items-center gap-3 border-t pt-5',
+                    t.divider
+                  )}
+                >
                   <span
                     className={cn(
-                      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold shadow-sm',
+                      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold',
                       t.icon
                     )}
                     aria-hidden="true"
@@ -83,7 +93,7 @@ export function Testimonials() {
                     {item.initials}
                   </span>
                   <div>
-                    <p className="text-base font-extrabold text-ink">
+                    <p className={cn('text-base font-extrabold', t.title)}>
                       {item.name}
                     </p>
                     <p className={cn('text-sm font-bold', t.accent)}>
