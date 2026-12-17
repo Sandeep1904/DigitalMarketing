@@ -10,6 +10,7 @@ export const site = {
     purplekicks: 'https://purplekicks.com',
     manas: 'https://manas-catering.vercel.app/',
     accounting: 'https://purplekicks.com/accountingservices.html',
+    easeOfCatering: 'https://ease-of-catering.vercel.app/',
   },
 } as const;
 

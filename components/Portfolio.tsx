@@ -24,6 +24,15 @@ const projects: {
     tint: tintAt(0),
   },
   {
+    title: 'Ease of Catering',
+    category: 'Catering platform',
+    desc: 'Catering management platform for events, banquet halls, menus, vendors, accounts and stock. Catering teams run enquiries, confirmations, reporting and follow-ups from one dashboard.',
+    image: '/portfolio/ease-of-catering.jpg',
+    url: site.portfolio.easeOfCatering,
+    tags: ['Platform', 'Operations', 'Dashboard'],
+    tint: tintAt(1),
+  },
+  {
     title: 'PurpleKicks',
     category: 'Personal brand',
     desc: 'Personal website for Sandeep Hugar, AI solutions and deployment strategist. Clear services, method, experience and a direct contact flow.',
