@@ -8,15 +8,15 @@ export function CTA() {
         <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 p-7 text-center text-white shadow-2xl shadow-blue-700/25 sm:p-10 md:p-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-lime-300/25 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-400/25 blur-3xl"
           />
 
           <div className="relative">
-            <span className="chip bg-white/15 text-white">
+            <span className="chip bg-lime-300 text-ink shadow-sm shadow-lime-500/30">
               Get online
             </span>
             <h2 className="mt-4 text-balance text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
@@ -50,7 +50,7 @@ export function CTA() {
                 href={site.phoneHref}
                 className="flex items-center gap-4 rounded-2xl border border-white/25 bg-white/10 p-5 transition-colors hover:bg-white/20"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-ink">
                   <Phone className="h-5 w-5" />
                 </span>
                 <span>
@@ -101,8 +101,9 @@ export function CTA() {
             </div>
 
             <p className="mt-6 text-sm font-bold text-blue-100">
-              Monthly plans from ₹2,000 · {site.tagline} · We usually reply the
-              same working day.
+              Monthly plans from{' '}
+              <span className="font-extrabold text-lime-300">₹2,000</span> ·{' '}
+              {site.tagline} · We usually reply the same working day.
             </p>
           </div>
         </div>

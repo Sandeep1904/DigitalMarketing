@@ -45,13 +45,14 @@ export function Testimonials() {
         />
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {testimonials.map((item) => {
+          {testimonials.map((item, index) => {
             const t = tintStyles[item.tint];
+            const limeAvatar = index % 2 === 1;
             return (
               <figure
                 key={item.name}
                 className={cn(
-                  'surface flex flex-col p-7 md:p-8',
+                  'surface flex flex-col p-7 transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10 md:p-8',
                   t.card,
                   t.border
                 )}
@@ -61,7 +62,7 @@ export function Testimonials() {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-4 w-4 fill-blue-600 text-blue-600"
+                        className="h-4 w-4 fill-amber-400 text-amber-400"
                       />
                     ))}
                   </div>
@@ -84,7 +85,12 @@ export function Testimonials() {
                   )}
                 >
                   <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base font-extrabold text-white"
+                    className={cn(
+                      'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold',
+                      limeAvatar
+                        ? 'bg-lime-300 text-ink'
+                        : 'bg-blue-600 text-white'
+                    )}
                     aria-hidden="true"
                   >
                     {item.initials}

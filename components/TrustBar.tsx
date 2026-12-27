@@ -58,7 +58,9 @@ export function TrustBar() {
                 <span
                   className={cn(
                     'mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl',
-                    featured ? 'bg-white text-blue-700' : t.icon
+                    featured
+                      ? 'bg-lime-300 text-ink'
+                      : 'bg-blue-600 text-white'
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -66,7 +68,7 @@ export function TrustBar() {
                 <div
                   className={cn(
                     'text-2xl font-extrabold leading-tight tracking-tight md:text-[26px]',
-                    featured ? 'text-white' : t.value
+                    featured ? 'text-lime-300' : t.value
                   )}
                 >
                   {stat.value}

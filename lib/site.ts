@@ -7,6 +7,7 @@ export const site = {
   email: 'yallappahugar12@gmail.com',
   portfolio: {
     playnent: 'https://playnent.com',
+    propertySearch: 'https://propertysearch-bhopal.vercel.app/',
     purplekicks: 'https://purplekicks.com',
     manas: 'https://manas-catering.vercel.app/',
     accounting: 'https://purplekicks.com/accountingservices.html',

@@ -17,8 +17,9 @@ type TintStyle = {
 };
 
 /**
- * One primary blue theme only. Cards stay clean and white with blue accents;
- * filled blue is reserved for emphasis blocks and primary actions.
+ * Primary blue with a lime accent. Cards stay clean and white with solid
+ * blue or lime icon tiles; filled blue is reserved for emphasis blocks and
+ * primary actions.
  */
 const primary: TintStyle = {
   card: 'bg-white',
@@ -27,12 +28,12 @@ const primary: TintStyle = {
   body: 'text-slate-600',
   muted: 'text-slate-500',
   divider: 'border-slate-200',
-  icon: 'bg-blue-50 text-blue-700',
+  icon: 'bg-blue-600 text-white',
   accent: 'text-blue-700',
   value: 'text-ink',
   chip: 'bg-slate-50 text-slate-700 border border-slate-200',
   badge: 'bg-blue-600 text-white',
-  chipWrap: 'bg-blue-600 text-white shadow-sm shadow-blue-600/20',
+  chipWrap: 'bg-lime-300 text-ink shadow-sm shadow-lime-500/30',
   rowHover: 'hover:bg-slate-50',
 };
 

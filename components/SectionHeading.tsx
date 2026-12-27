@@ -1,4 +1,4 @@
-import { Tint, tintStyles } from '@/lib/theme';
+import { Tint } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
 type SectionHeadingProps = {
@@ -14,11 +14,9 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  tint = 'indigo',
   align = 'center',
   className,
 }: SectionHeadingProps) {
-  const t = tintStyles[tint];
   return (
     <div
       className={cn(
@@ -27,7 +25,9 @@ export function SectionHeading({
         className
       )}
     >
-      <span className={cn('chip', t.chipWrap)}>{eyebrow}</span>
+      <span className="chip bg-lime-300 text-ink shadow-sm shadow-lime-500/30">
+        {eyebrow}
+      </span>
       <h2 className="section-title mt-4">{title}</h2>
       {subtitle ? <p className="section-sub mt-4">{subtitle}</p> : null}
     </div>

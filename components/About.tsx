@@ -33,7 +33,7 @@ export function About() {
       <div className="container-page">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <span className="chip bg-blue-600 text-white shadow-sm shadow-blue-600/25">
+            <span className="chip bg-lime-300 text-ink shadow-sm shadow-lime-500/30">
               About us
             </span>
             <h2 className="section-title mt-4">
@@ -54,9 +54,16 @@ export function About() {
             </p>
 
             <ul className="mt-8 space-y-5">
-              {promises.map((item) => (
+              {promises.map((item, index) => (
                 <li key={item.title} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+                      index % 2 === 1
+                        ? 'bg-lime-300 text-ink'
+                        : 'bg-blue-600 text-white'
+                    )}
+                  >
                     <CheckCircle2 className="h-5 w-5" />
                   </span>
                   <div>
@@ -79,7 +86,7 @@ export function About() {
               amber.border
             )}
           >
-            <span className="chip border border-blue-200 bg-blue-50 text-blue-700">
+            <span className="chip bg-lime-300 text-ink shadow-sm shadow-lime-500/30">
               Why businesses choose us
             </span>
             <h3
@@ -91,12 +98,19 @@ export function About() {
               Clear process. Honest pricing. Real support.
             </h3>
             <ul className="mt-7 space-y-4">
-              {whyUs.map((item) => (
+              {whyUs.map((item, index) => (
                 <li
                   key={item}
                   className="flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3.5 text-[15px] font-extrabold leading-snug text-ink ring-1 ring-inset ring-slate-200"
                 >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
+                  <span
+                    className={cn(
+                      'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+                      index % 2 === 1
+                        ? 'bg-lime-300 text-ink'
+                        : 'bg-blue-600 text-white'
+                    )}
+                  >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                   </span>
                   {item}

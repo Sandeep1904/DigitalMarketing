@@ -59,19 +59,25 @@ export function Team() {
         />
 
         <div className="grid gap-7 lg:grid-cols-2">
-          {team.map((member) => {
+          {team.map((member, index) => {
             const t = tintStyles[member.tint];
+            const limeFrame = index % 2 === 1;
             return (
               <article
                 key={member.name}
                 className={cn(
-                  'surface flex flex-col gap-6 p-7 sm:flex-row md:p-8',
+                  'surface flex flex-col gap-6 p-7 transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10 sm:flex-row md:p-8',
                   t.card,
                   t.border
                 )}
               >
                 <div className="mx-auto w-40 shrink-0 sm:mx-0 sm:w-44">
-                  <div className="aspect-[4/5] overflow-hidden rounded-2xl border-2 border-white bg-white shadow-lg">
+                  <div
+                    className={cn(
+                      'aspect-[4/5] overflow-hidden rounded-2xl bg-white shadow-lg ring-4',
+                      limeFrame ? 'ring-lime-300/80' : 'ring-blue-100'
+                    )}
+                  >
                     <img
                       src={member.photo}
                       alt={`${member.name}, ${member.role}`}

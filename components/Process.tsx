@@ -65,14 +65,15 @@ export function Process() {
         />
 
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {steps.map((step) => {
+          {steps.map((step, index) => {
             const t = tintStyles[step.tint];
             const Icon = step.icon;
+            const limeStep = index % 2 === 1;
             return (
               <li
                 key={step.step}
                 className={cn(
-                  'surface flex flex-col p-6',
+                  'surface flex flex-col p-6 transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10',
                   t.card,
                   t.border
                 )}
@@ -81,12 +82,14 @@ export function Process() {
                   <span
                     className={cn(
                       'flex h-11 w-11 items-center justify-center rounded-xl text-base font-extrabold',
-                      t.icon
+                      limeStep
+                        ? 'bg-lime-300 text-ink'
+                        : 'bg-blue-600 text-white shadow-sm shadow-blue-600/25'
                     )}
                   >
                     {step.step}
                   </span>
-                  <Icon className={cn('h-7 w-7', t.accent)} />
+                  <Icon className="h-7 w-7 text-blue-600" />
                 </div>
                 <h3
                   className={cn(

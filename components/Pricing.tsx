@@ -85,7 +85,10 @@ const packages: {
 
 export function Pricing() {
   return (
-    <section id="pricing" className="section-pad bg-slate-50/70">
+    <section
+      id="pricing"
+      className="section-pad bg-gradient-to-b from-blue-50/90 via-sky-50/60 to-white"
+    >
       <div className="container-page">
         <SectionHeading
           eyebrow="Pricing"
@@ -106,16 +109,21 @@ export function Pricing() {
                   t.card,
                   t.border,
                   isPopular &&
-                    'border-blue-600 ring-4 ring-blue-600/10 shadow-xl shadow-blue-600/10'
+                    'border-blue-600 bg-gradient-to-b from-blue-50/80 via-white to-white ring-4 ring-blue-600/10 shadow-xl shadow-blue-600/10'
                 )}
               >
                 {isPopular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-blue-600 px-4 py-1 text-xs font-extrabold text-white shadow-md">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lime-300 px-4 py-1 text-xs font-extrabold text-ink shadow-md shadow-lime-500/30">
                     Most popular
                   </span>
                 )}
 
-                <h3 className={cn('text-lg font-extrabold', t.accent)}>
+                <h3
+                  className={cn(
+                    'text-lg font-extrabold',
+                    isPopular ? 'text-blue-700' : t.accent
+                  )}
+                >
                   {pkg.name}
                 </h3>
 
@@ -232,7 +240,7 @@ export function Pricing() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-light"
+              className="font-extrabold text-lime-300 underline decoration-lime-400/70 decoration-2 underline-offset-4 transition-colors hover:text-lime-200"
             >
               WhatsApp us on {site.phoneDisplay}
             </a>{' '}

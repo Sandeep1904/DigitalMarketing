@@ -13,18 +13,29 @@ export function Hero() {
     <section id="home" className="relative overflow-hidden bg-white pb-14 pt-28 md:pb-20 md:pt-36">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(99,102,241,0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(37,99,235,0.16),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-24 -z-10 h-72 w-72 rounded-full bg-lime-300/30 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-48 -z-10 h-72 w-72 rounded-full bg-sky-300/25 blur-3xl"
       />
 
       <div className="container-page text-center">
-        <span className="chip bg-blue-600 text-white shadow-sm shadow-blue-600/20">
+        <span className="chip bg-lime-300 text-ink shadow-sm shadow-lime-500/30">
           <MapPin className="h-4 w-4" />
           Digital studio · {site.tagline}
         </span>
 
         <h1 className="mx-auto mt-6 max-w-5xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl">
           Custom websites for{' '}
-          <span className="text-blue-600">all categories</span> of business
+          <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
+            all categories
+          </span>{' '}
+          of business
         </h1>
 
         <div className="relative mx-auto mt-9 max-w-4xl overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 px-6 py-8 text-white shadow-2xl shadow-blue-700/25 md:px-12 md:py-12">
@@ -40,9 +51,9 @@ export function Hero() {
           <p className="relative text-balance text-xl font-extrabold leading-snug md:text-2xl lg:text-[32px] lg:leading-[1.3]">
             Build fast, mobile-first websites that bring you customers.
             <br className="hidden sm:block" /> Live in{' '}
-            <span className="text-gradient-sky">3-10 days</span> with{' '}
-            <span className="text-gradient-sky">lifelong support</span> and
-            ongoing changes on one simple monthly plan.
+            <span className="text-lime-300">3-10 days</span> with{' '}
+            <span className="text-lime-300">lifelong support</span> and ongoing
+            changes on one simple monthly plan.
           </p>
         </div>
 
